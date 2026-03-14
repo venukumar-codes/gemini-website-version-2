@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: suggestions
+    // Document ID: auto-generated
+    // Fields:
+    //   - text: string (required, 1-1000 chars) - The suggestion content
+    //   - author: string (required, 1-100 chars) - Author's name
+    //   - likes: number (required, positive) - Like count
+    //   - supports: number (required, positive) - Support count
+    //   - timestamp: number (required) - Creation timestamp
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidSuggestion(data) {
+      return data.keys().hasAll(['text', 'author', 'likes', 'supports', 'timestamp']) &&
+             data.keys().hasOnly(['text', 'author', 'likes', 'supports', 'timestamp']) &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 1000 &&
+             data.author is string && data.author.size() > 0 && data.author.size() <= 100 &&
+             data.likes is number && data.likes >= 0 &&
+             data.supports is number && data.supports >= 0 &&
+             data.timestamp is number;
+    }
+
+    match /suggestions/{suggestionId} {
+      // Anyone can read suggestions
+      allow read: if true;
+      
+      // Only authenticated users can create suggestions
+      allow create: if isAuthenticated() && isValidSuggestion(request.resource.data);
+      
+      // Anyone can update likes/supports, but ONLY those fields and only by incrementing
+      allow update: if (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']) &&
+        request.resource.data.likes == resource.data.likes + 1
+      ) || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['supports']) &&
+        request.resource.data.supports == resource.data.supports + 1
+      );
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Suggestion": {
+      "title": "Suggestion",
+      "description": "A suggestion or message from a supporter",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The content of the suggestion"
+        },
+        "author": {
+          "type": "string",
+          "description": "The name of the person who made the suggestion"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the suggestion was made"
+        }
+      },
+      "required": ["text", "author", "timestamp"]
+    }
+  },
+  "firestore": {
+    "suggestions": {
+      "schema": "Suggestion",
+      "description": "Collection of public suggestions"
+    }
+  }
+}

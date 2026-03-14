@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --color-navy: #0B1F3A;
+  --color-gold: #F5B841;
+  --color-light-gray: #F3F4F6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.writing-mode-vertical {
+  writing-mode: vertical-rl;
+}
+
+.neon-glow-line {
+  position: relative;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.6);
+}
+
+.neon-glow-line::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.15), transparent);
+  pointer-events: none;
+}
+
+.bg-grid-sports {
+  background-image: radial-gradient(circle at 2px 2px, rgba(11, 31, 58, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.bg-court-lines {
+  background-image: 
+    linear-gradient(to right, rgba(245, 184, 65, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 184, 65, 0.1) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+.speed-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+  opacity: 0.2;
+  width: 200px;
+}
